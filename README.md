@@ -432,6 +432,13 @@ Visa **endast ändringar som ännu inte är implementerade**.
 - Användaren kan välja vad som ska implementeras härnäst.
 - **Bygg ingenting** utan uttryckligt val.
 
+### Hård regel: 10 nya förslag var tionde användarmeddelande
+
+- Räkna användarens chattmeddelanden från och med meddelandet som införde regeln (2026-11-08); det är meddelande 1. Starta om räkningen efter varje tionde meddelande. Räkna inte assistentens meddelanden eller verktygsresultat.
+- Vid varje tionde användarmeddelande: skriv alltid en lista med **10 helt nya, ej återbrukade förslag direkt i chatten**, även utan särskild begäran. Kontrollera hela förslagsbanken, tidigare chattlistor och O-förslagen först; skriv även in förslagen i den fullständiga banken och överlämningen med nästa lediga F-nummer, utan att bygga dem utan uttryckligt val.
+- Regeln är separat från kommandot `förslag` (59 idéer) och regeln om 10 optimeringsförslag var femte koduppdatering. Om gränser sammanfaller gäller båda, med olika idéer. Dokumentera räknarens läge och tidigare idéer så den kan fortsätta vid nästa tillfälle. Missad gräns: leverera listan vid nästa möjliga svar.
+- Räknarstart: **1/10** (meddelandet som införde regeln); nästa lista efter ytterligare nio användarmeddelanden. Räkningen avser denna konversation, inte alla framtida eller separata chattar.
+
 ### Automatisk regel: optimeringsförslag var 5:e uppdatering
 
 Efter **var femte kodändring** (räknat i [ändringsloggen](#-ändringslogg)) ska assistenten
