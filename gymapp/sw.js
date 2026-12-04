@@ -29,8 +29,8 @@
    ①  VERSION & CACHE-NAMN
    ── Öka VERSION vid varje deploy för att rensa gamla cacher ──
 ═══════════════════════════════════════════════════════════════ */
-const VERSION   = 'gymapp-v14';
-const BUILT_AT  = '2026-11-08b';          // uppdateras vid deploy
+const VERSION   = 'gymapp-v15';
+const BUILT_AT  = '2026-11-08c';          // uppdateras vid deploy
 const CACHE_APP = `${VERSION}-app`;      // HTML, manifest, ikoner
 const CACHE_IMG = `${VERSION}-img`;      // Bilder (långa TTL)
 const ALL_CACHES = [CACHE_APP, CACHE_IMG];
@@ -46,6 +46,7 @@ const APP_SHELL = [
   './migration.js',
   './google-drive-setup.html',
   './manifest.json',
+  './branding/gymapp-mark.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];

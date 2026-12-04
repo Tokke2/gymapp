@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0a1531"/><g transform="translate(45 45) scale(.82421875)">
+<title id="title">GymApp – hantel och blixt</title>
+<!-- Redigerbara former; den transparenta ytan passar tryck på valfri bakgrund. -->
+<g transform="rotate(-45 256 256)">
+ <rect x="68" y="237" width="376" height="38" rx="8" fill="#13dfe1"/>
+ <g fill="#a934e8">
+  <rect x="80" y="188" width="24" height="136" rx="6"/>
+  <rect x="112" y="164" width="37" height="184" rx="7"/>
+  <rect x="156" y="147" width="44" height="218" rx="8"/>
+  <rect x="312" y="147" width="44" height="218" rx="8"/>
+  <rect x="363" y="164" width="37" height="184" rx="7"/>
+  <rect x="408" y="188" width="24" height="136" rx="6"/>
+ </g>
+ <g fill="#10e0e2">
+  <rect x="80" y="188" width="17" height="120" rx="5"/>
+  <rect x="112" y="164" width="29" height="165" rx="6"/>
+  <rect x="156" y="147" width="35" height="198" rx="7"/>
+  <rect x="312" y="147" width="35" height="198" rx="7"/>
+  <rect x="363" y="164" width="29" height="165" rx="6"/>
+  <rect x="408" y="188" width="17" height="120" rx="5"/>
+ </g>
+</g>
+<path d="M332 75 174 264 245 264 175 437 352 226 274 226Z" fill="#ff6a00" stroke="#0a1531" stroke-width="13" stroke-linejoin="round"/>
+<path d="M324 89 183 257 257 257 189 416 330 238 257 238Z" fill="#ffde10"/>
+<g fill="#11dfe2"><path d="M102 303 53 325 96 288Z"/><path d="M403 202 458 172 420 213Z"/><path d="M222 94 241 44 239 101Z"/><path d="M287 416 271 467 271 412Z"/></g>
+<g fill="#ffde10"><path d="M105 347 76 365 95 336Z"/><path d="M410 157 441 132 422 171Z"/></g>
+</g></svg>

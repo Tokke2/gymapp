@@ -515,6 +515,7 @@ Räknare för regeln *"10 optimeringsförslag var 5:e uppdatering"*.
 | 17 | 2026-06-07 | **B1 Migrationsbot** – dataversion, icke-destruktiv migrering av gammal 100-reps-räknare, skrivskydd vid okänt format samt versionshantering vid backup; tester med simulerad lagring. |
 | 18 | 2026-11-08 | **Design/enkelhet** – hemsidan fick tydligare ordning (dagens pass/schema före statistik), verktyg samlades i en hopfällbar panel, större träningsknappar och tydligare fokusmarkering. Service worker v13. Ingen ny notisfunktion, konto eller Firebase aktiverades. |
 | 19 | 2026-11-08 | **Skärpa och anpassning** – tydligare ytor och text, hela övningsbilder och säkrare smala kolumner; balanstimern uppdateras vid sekundbyte och vilar i dold flik. Service worker v14. Timer testad simulerat, faktisk mobilvisning och energiförbrukning ej uppmätta. |
+| 20 | 2026-11-08 | **Logotyp och ikoner** – förenklad redigerbar SVG baserad på valt färgstarkt förslag, transparent PNG för tryck, nya 192/512-ikoner och logotyp i appens navigation. Service worker v15. O21–O30 dokumenterade. |
 
 ---
 
@@ -575,6 +576,21 @@ Botar som togs upp men inte lades i checklistan. Kan väljas senare.
 | O18 | Batteri | Avsluta animationer när en panel inte längre syns, även om fliken fortfarande är aktiv. |
 | O19 | Design | ✅ **Genomförd 2026-06-07** – radbryt långa övningsnamn i träningsvy, förhandsvisning och historik utan att dölja set och reps. |
 | O20 | Kod | Samla datumformattering i en gemensam funktion som återanvänder `Intl.DateTimeFormat`-instanser. |
+
+**Omgång efter koduppdatering #20 – ej valda:**
+
+| # | Förslag |
+|---|---|
+| O21 | Mät separat dekodningstid för ikon och träningsbilder utan att lagra användardata. |
+| O22 | Använd checksumma för exporterade statiska ikoner i releasekontrollen. |
+| O23 | Testa att SVG-original saknar externa resursreferenser före paketering. |
+| O24 | Kör automatiskt jämförelse av appikonernas faktiska pixeldimensioner mot manifestet. |
+| O25 | Avsluta avkodning av borttagna förhandsbilder när byggaren stängs, där stöd finns. |
+| O26 | Mät antal samtidiga timeout-uppgifter i ett simulerat långt träningspass. |
+| O27 | Validera att alla APP_SHELL-filer finns innan en service worker-version publiceras. |
+| O28 | Kontrollera att JavaScript och CSS inte växer oväntat mellan två releaser. |
+| O29 | Samla fel från misslyckad lokal bildavkodning i en begränsad lokal räknare, utan uppladdning. |
+| O30 | Testa att gamla service worker-cacher bara tas bort efter lyckad installation av nytt appskal. |
 
 
 Idéer från `förslag`-kommandot. **Ingen byggs utan klarsignal.**

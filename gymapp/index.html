@@ -1680,6 +1680,10 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
 }
 @media(min-width:641px) and (max-width:859px){.wk-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}}
 
+/* Ny logotyp: SVG hålls skarp vid zoom och har text bredvid sig. */
+.nav-logo{display:flex;align-items:center;gap:6px}
+.nav-logo img{width:36px;height:36px;flex:none}
+.hero-logo{width:clamp(48px,9vw,72px);height:auto;display:inline-block;vertical-align:middle;margin-right:8px}
 </style>
 </head>
 <body>
@@ -1703,7 +1707,7 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
 
 <!-- ── NAV ── -->
 <nav id="nav" aria-label="Huvudnavigation">
-  <div class="nav-logo">💪 GymApp</div>
+  <div class="nav-logo"><img src="./branding/gymapp-mark.svg" width="36" height="36" alt=""/><span>GymApp</span></div>
   <div class="nav-links" role="tablist">
     <button class="nlink on" role="tab" data-act="goTab" data-tab="home" data-i="0">🏠 Hem</button>
     <button class="nlink"    role="tab" data-act="goTab" data-tab="workout" data-i="1">🏋️ Schema</button>
@@ -1726,7 +1730,7 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
   <div class="page-shell home-shell">
     <div class="hero hero-compact">
       <div class="hero-greet"><span class="hg-dot" aria-hidden="true"></span><span id="greet-txt">Välkommen</span></div>
-      <h1>💪 <em>GymApp</em></h1>
+      <h1><img class="hero-logo" src="./branding/gymapp-mark.svg" width="72" height="72" alt=""/><em>GymApp</em></h1>
       <p id="hero-sub">Välj ett schema och börja träna!</p>
     </div>
 
