@@ -516,6 +516,7 @@ Räknare för regeln *"10 optimeringsförslag var 5:e uppdatering"*.
 | 18 | 2026-11-08 | **Design/enkelhet** – hemsidan fick tydligare ordning (dagens pass/schema före statistik), verktyg samlades i en hopfällbar panel, större träningsknappar och tydligare fokusmarkering. Service worker v13. Ingen ny notisfunktion, konto eller Firebase aktiverades. |
 | 19 | 2026-11-08 | **Skärpa och anpassning** – tydligare ytor och text, hela övningsbilder och säkrare smala kolumner; balanstimern uppdateras vid sekundbyte och vilar i dold flik. Service worker v14. Timer testad simulerat, faktisk mobilvisning och energiförbrukning ej uppmätta. |
 | 20 | 2026-11-08 | **Logotyp och ikoner** – förenklad redigerbar SVG baserad på valt färgstarkt förslag, transparent PNG för tryck, nya 192/512-ikoner och logotyp i appens navigation. Service worker v15. O21–O30 dokumenterade. |
+| 21 | 2026-11-08 | **Rapport och coach** – senaste avslutade lördag–fredag räknas lokalt när appen öppnas; rapport för senaste sju dagarna och textfil på begäran. Träningsråd och begränsade appstatusar, inga nätverksanrop eller schemaändringar. Tester simulerade, ej testat i riktig webbläsare. Service worker v16. |
 
 ---
 

@@ -1684,6 +1684,14 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
 .nav-logo{display:flex;align-items:center;gap:6px}
 .nav-logo img{width:36px;height:36px;flex:none}
 .hero-logo{width:clamp(48px,9vw,72px);height:auto;display:inline-block;vertical-align:middle;margin-right:8px}
+
+.report-card{margin-bottom:16px;overflow-wrap:anywhere}
+.report-card h2{font-size:1.05rem;margin-bottom:8px}
+.report-card h3{margin:14px 0 5px;font-size:.95rem}
+.report-card p,.report-card li{color:var(--t2);font-size:.88rem;line-height:1.55}
+.report-card ul{padding-left:1.4em}
+.report-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.report-actions button{min-height:44px;padding:10px 14px;border:1px solid var(--b1);border-radius:10px;background:#302451;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -1921,6 +1929,12 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
 <section id="tab-progress" class="pg" style="display:none" aria-label="Framsteg">
   <div class="prog-wrap">
     <div class="sh">📈 Dina framsteg</div>
+    <section class="prog-card report-card" aria-labelledby="report-title">
+      <h2 id="report-title">📋 Rapport &amp; coach</h2>
+      <p>Senaste avslutade vecka skapas på enheten när appen öppnas efter fredag natt. Inget skickas iväg.</p>
+      <div class="report-actions"><button type="button" id="report-week">Senaste veckorapport</button><button type="button" id="report-now">Rapport nu</button><button type="button" id="report-download">Ladda ner rapport</button></div>
+      <div id="report-content" aria-live="polite"></div>
+    </section>
     <div class="prog-grid">
       <div class="prog-card"><h3>🏋️ Senaste vikterna</h3><div id="p-weights"></div></div>
       <div class="prog-card" id="prog-week-card">
@@ -2022,6 +2036,7 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
 </nav>
 
 <script src="./migration.js"></script>
+<script src="./report.js"></script>
 <script>
 /* ════════════════════════════════════════════════
    GymApp v7  ·  No-login  ·  Firebase-ready
@@ -2499,6 +2514,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['updNavDay',     updNavDay],
     ['showQotd',      showQotd],
     ['updStats',      updStats],
+    ['reportInit',    reportInit],
     ['renderSchGrid', renderSchGrid],
   ];
   const deferred = [
@@ -2554,6 +2570,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
   LOG.info('boot', `${Math.round(performance.now() - t0)} ms`);
 });
+
+/* Rapporten beräknas från lokal data och lagras inte separat. */
+let currentReport = null;
+function makeReport(kind) {
+  if (window.GymMigration?.canWrite() !== true) {
+    currentReport = null;
+    $('#report-content').textContent = 'Rapporten kan inte beräknas eftersom den lokala datakontrollen har stoppat skrivning. Följ varningen och spara rådata om möjligt.';
+    return;
+  }
+  currentReport = GymReport.create(UD, new Date(), kind, {
+    storageOK: true,
+    swControlled: !!navigator.serviceWorker?.controller,
+  });
+  const r = currentReport;
+  const list = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  $('#report-content').innerHTML = `<h3>${kind === 'manual' ? 'Rapport nu' : 'Senaste avslutade veckan'}: ${esc(r.from)} – ${esc(r.to)}</h3>
+    <p>Viktlogg: ${r.weightEntries} poster på ${r.loggedDays} dagar. Balans: ${r.balanceMarks} markeringar på ${r.balanceDays} dagar. Egna scheman: ${r.schedules}.</p>
+    <h3>Träningscoach</h3>${list(r.coach)}<p>Allmänna förslag, inte medicinsk rådgivning. Avbryt vid smärta eller yrsel och sök vårdråd vid behov.</p>
+    <h3>App och sida</h3>${list(r.site)}<h3>Förbättringsförslag</h3>${list(r.siteAdvice)}`;
+}
+function reportInit() {
+  makeReport('weekly');
+  $('#report-week').addEventListener('click', () => makeReport('weekly'));
+  $('#report-now').addEventListener('click', () => makeReport('manual'));
+  $('#report-download').addEventListener('click', () => {
+    if (!currentReport) return;
+    const r = currentReport;
+    const text = [`GymApp rapport ${r.from} – ${r.to}`, `Skapad ${new Date(r.generatedAt).toLocaleString('sv-SE')}`,
+      `Viktlogg: ${r.weightEntries} poster på ${r.loggedDays} dagar. Balans: ${r.balanceMarks} markeringar på ${r.balanceDays} dagar. Egna scheman: ${r.schedules}.`,
+      '', 'TRÄNINGSCOACH', ...r.coach, 'Allmänna förslag, inte medicinsk rådgivning.', '', 'APP OCH SIDA', ...r.site, '', 'FÖRBÄTTRINGSFÖRSLAG', ...r.siteAdvice].join('\n');
+    const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
+    const a = document.createElement('a'); a.href = url; a.download = `gymapp-rapport-${r.to}.txt`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  });
+}
 
 /* Debouncad spara – skriver max var 350:e ms (O4) */
 let _saveT = 0, _dirty = false;

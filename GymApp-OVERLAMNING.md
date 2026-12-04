@@ -154,7 +154,7 @@ A1 PB-tracker, A2 smart push, A3 foton, A4 kompisläge och A5 molnsynk avvaktar 
 - `filer`: visa de tio senast ändrade aktiva arbetsytefilerna, sorterade med klickbara länkar.
 - `töm`: analysera referenser, fråga alltid innan tvetydig borttagning, ta bort endast bekräftade filer och validera.
 - `förslag`: ge alltid 59 helt nya idéer som inte använts tidigare i specen, förslagsbanken eller tidigare omgångar. Kontrollera hela banken, fortsätt på nästa lediga F-nummer och skriv in alla 59 i förslagsbanken. Detta ersätter tidigare 25. 59 nya idéer F276–F334 lades till i omgång 9; 25 idéer F335–F359 i omgång 10. Nästa lediga F-nummer är F360. Bygg ingenting.
-- Efter varje **femte koduppdatering**: ge tio nya optimeringsförslag O-nummer och skriv in i specen. Senast dokumenterade koduppdatering är #20; nästa tröskel är #25. O1–O30 finns, O19 implementerad.
+- Efter varje **femte koduppdatering**: ge tio nya optimeringsförslag O-nummer och skriv in i specen. Senast dokumenterade koduppdatering är #21; nästa tröskel är #25. O1–O30 finns, O19 implementerad.
 - Git: pusha varje kodändring till aktuell Arena-arbetsbranch efter commit, aldrig till `main`. Användaren bekräftade detta 2026-11-08.
 - Radera inte kommande-punkter tyst. När en punkt är färdig, flytta/registrera den under `✅ Klart – tidigare kommande` med datum.
 - Datum i äldre changelog innehåller inkonsekvenser och framtida datum. Kontrollera aktuellt datum i den nya miljön och använd faktisk verifiering i stället för att gissa tidsordning.
@@ -707,6 +707,7 @@ Räknare för regeln *"10 optimeringsförslag var 5:e uppdatering"*.
 | 18 | 2026-11-08 | **Design/enkelhet** – hemsidan fick tydligare ordning (dagens pass/schema före statistik), verktyg samlades i en hopfällbar panel, större träningsknappar och tydligare fokusmarkering. Service worker v13. Ingen ny notisfunktion, konto eller Firebase aktiverades. |
 | 19 | 2026-11-08 | **Skärpa och anpassning** – tydligare ytor och text, hela övningsbilder och säkrare smala kolumner; balanstimern uppdateras vid sekundbyte och vilar i dold flik. Service worker v14. Timer testad simulerat, faktisk mobilvisning och energiförbrukning ej uppmätta. |
 | 20 | 2026-11-08 | **Logotyp och ikoner** – förenklad redigerbar SVG baserad på valt färgstarkt förslag, transparent PNG för tryck, nya 192/512-ikoner och logotyp i appens navigation. Service worker v15. O21–O30 dokumenterade. |
+| 21 | 2026-11-08 | **Rapport och coach** – senaste avslutade lördag–fredag räknas lokalt när appen öppnas; rapport för senaste sju dagarna och textfil på begäran. Träningsråd och begränsade appstatusar, inga nätverksanrop eller schemaändringar. Tester simulerade, ej testat i riktig webbläsare. Service worker v16. |
 
 ---
 

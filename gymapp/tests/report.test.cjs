@@ -1,0 +1,17 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {create} = require('../report.js');
+const fmt = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+const make = (y,m,d,h=12) => new Date(y,m-1,d,h);
+const input = {wLog:[{d:'2026-11-07'}, {d:'2026-11-13'}, {d:'2026-11-13'}, {d:'2026-11-14'}, {d:'2026-11-06'}], balDays:[`${make(2026,11,8).toDateString()}_1`, `${make(2026,11,8).toDateString()}_2`, `${make(2026,11,14).toDateString()}_0`], mySched:[{}]};
+const before=JSON.stringify(input);
+const r=create(input,make(2026,11,14,0),'weekly',{storageOK:true,swControlled:false});
+assert.equal(r.from,'2026-11-07'); assert.equal(r.to,'2026-11-13'); assert.equal(r.weightEntries,3); assert.equal(r.loggedDays,2); assert.equal(r.balanceMarks,2); assert.equal(r.balanceDays,1); assert.equal(r.schedules,1); assert.match(r.site[1],/inte just nu/);
+const friday=create(input,make(2026,11,13,23),'weekly',{storageOK:true,swControlled:true});
+assert.equal(friday.from,'2026-10-31');assert.equal(friday.to,'2026-11-06');
+const manual=create(input,make(2026,11,14),'manual',{storageOK:true,swControlled:true});
+assert.equal(manual.from,'2026-11-08'); assert.equal(manual.to,'2026-11-14'); assert.equal(manual.loggedDays,2);
+const empty=create({},make(2027,1,1),'manual',{storageOK:false,swControlled:false});
+assert.equal(empty.from,'2026-12-26');assert.match(empty.coach[0],/inte säkert/);assert.match(empty.site[0],/inte skrivning/);
+assert.equal(JSON.stringify(input),before);
+console.log('OK: veckogräns fredag/lördag, manuell rapport, datumgräns, statistik, skyddsstatus och oförändrad data.');
