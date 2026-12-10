@@ -429,7 +429,7 @@ Visa **endast ändringar som ännu inte är implementerade**.
 - Räkna användarens chattmeddelanden från och med meddelandet som införde regeln (2026-11-08); det är meddelande 1. Starta om räkningen efter varje tionde meddelande. Räkna inte assistentens meddelanden eller verktygsresultat.
 - Vid varje tionde användarmeddelande: skriv alltid en lista med **10 helt nya, ej återbrukade förslag direkt i chatten**, även utan särskild begäran. Kontrollera hela förslagsbanken, tidigare chattlistor och O-förslagen först; skriv även in förslagen i den fullständiga banken och överlämningen med nästa lediga F-nummer, utan att bygga dem utan uttryckligt val.
 - Regeln är separat från kommandot `förslag` (59 idéer) och regeln om 10 optimeringsförslag var femte koduppdatering. Om gränser sammanfaller gäller båda, med olika idéer. Dokumentera räknarens läge och tidigare idéer så den kan fortsätta vid nästa tillfälle. Missad gräns: leverera listan vid nästa möjliga svar.
-- Räknarstart: **1/10** (meddelandet som införde regeln); nästa lista efter ytterligare nio användarmeddelanden. Räkningen avser denna konversation, inte alla framtida eller separata chattar.
+- Chattlista 1 (F360–F369) levererades försenat efter passerad tiomeddelandesgräns; räkningen återupptas från nästa användarmeddelande. Räkningen avser denna konversation, inte alla framtida eller separata chattar.
 
 ### Automatisk regel: optimeringsförslag var 5:e uppdatering
 
@@ -1188,6 +1188,24 @@ Idéerna är hypoteser inspirerade av efterfrågan på enkelhet, offlinefunktion
 | F357 | **Avsluta passvy utan väntande bildarbete** – Avbryt en lokal bildavkodningsuppgift när användaren lämnar vyn, där webbläsaren stöder det. |
 | F358 | **Mät paus mellan skärmuppdateringar** – Visa i ett lokalt utvecklartest antal timeruppdateringar under ett pass, utan analys eller uppladdning. |
 | F359 | **Testpaket för olika textlängder** – Generera tillfälliga exempelnamn med olika längd för att granska radbrytning utan att använda sparade scheman. |
+
+### Chattlista 1 – 2026-11-08: rapport och träning
+
+Tio nya idéer enligt chattregeln. Ingen är vald eller byggd.
+
+| # | Idé |
+|---|---|
+| F360 | **Förklara varje coachråd** – Visa vilka uppgifter i rapporten som låg bakom rådet, utan att gissa sådant som inte loggats. |
+| F361 | **Veckorapport med vald veckogräns** – Låt användaren välja veckans slutdag och se datumintervallet innan rapporten räknas om. |
+| F362 | **Välj egna datapunkter i rapport** – Låt användaren välja bort balans eller viktlogg från en ny rapport utan att radera historik. |
+| F363 | **Fråga efter upplevd energi i rapporten** – Låt användaren frivilligt ange dagsform precis innan coachråden visas, utan medicinsk bedömning. |
+| F364 | **Tydlig markering av träningsfria dagar** – Låt användaren manuellt markera en planerad vilodag i rapporten så den inte förväxlas med saknad registrering. |
+| F365 | **Rapport efter tidsbyte** – Testa lokala veckogränser vid sommartid och vintertid så dagar inte tappas vid tidsomställning. |
+| F366 | **Särskilj viktändring och träningspass** – Visa tydligt att viktloggposter inte bevisar att ett pass är genomfört, och erbjud separat manuell passbekräftelse. |
+| F367 | **Rapportens begränsningar per kontroll** – Visa vid varje appkontroll exakt vad som undersökts och vad som fortfarande är okänt. |
+| F368 | **Förhandsgranska rapportens textfil** – Visa textfilens innehåll och känsliga uppgifter innan användaren väljer att ladda ner den. |
+| F369 | **Cykling som lokal aktivitet** – Låt användaren markera tid på motionscykel separat från vikter och balans, utan att ändra befintliga scheman. |
+
 
 ## ✅ Checklista
 
