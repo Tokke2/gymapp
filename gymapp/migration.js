@@ -19,6 +19,8 @@
       for (const k of ['mySched','wLog','balDays']) if (main[k] !== undefined && !Array.isArray(main[k])) throw new Error(`Träningsdata (${k}) har ett okänt format.`);
       for (const k of ['weights','grips','setsOk']) if (main[k] !== undefined && !isObject(main[k])) throw new Error(`Träningsdata (${k}) har ett okänt format.`);
       if ((main.mySched || []).some(s => !isObject(s) || !Array.isArray(s.days) || s.days.some(d => !isObject(d) || !Array.isArray(d.ex) || d.ex.some(e => !isObject(e) || typeof e.n !== 'string')))) throw new Error('Ett sparat schema har ett okänt format.');
+      if (main.confirmedSessions !== undefined && (!Array.isArray(main.confirmedSessions) || main.confirmedSessions.some(x => typeof x !== 'string'))) throw new Error('Passbekräftelser har ett okänt format.');
+      if (main.cycling !== undefined && (!Array.isArray(main.cycling) || main.cycling.some(x => !isObject(x) || typeof x.date !== 'string' || !Number.isInteger(x.minutes) || x.minutes < 1 || x.minutes > 1440))) throw new Error('Cykelloggen har ett okänt format.');
       if ((main.wLog || []).some(x => !isObject(x))) throw new Error('Viktloggen har ett okänt format.');
     }
     const balance = parse(raw.gymapp_balance, 'Balanshistoriken');

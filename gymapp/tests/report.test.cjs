@@ -15,3 +15,8 @@ const empty=create({},make(2027,1,1),'manual',{storageOK:false,swControlled:fals
 assert.equal(empty.from,'2026-12-26');assert.match(empty.coach[0],/inte säkert/);assert.match(empty.site[0],/inte skrivning/);
 assert.equal(JSON.stringify(input),before);
 console.log('OK: veckogräns fredag/lördag, manuell rapport, datumgräns, statistik, skyddsstatus och oförändrad data.');
+const activity = {confirmedSessions:['2026-11-08','2026-11-08','2026-11-14'],cycling:[{date:'2026-11-08',minutes:15},{date:'2026-11-12',minutes:20},{date:'2026-11-14',minutes:5}]};
+const coached=create(activity,make(2026,11,14),'weekly',{storageOK:true,swControlled:true},'low');
+assert.equal(coached.confirmedSessions,1);assert.equal(coached.cycleMinutes,35);assert.equal(coached.cycleEntries,2);
+assert(coached.coach.some(s=>s.includes('du valde låg energi')));assert(!JSON.stringify(activity).includes('low'));
+console.log('OK: passbekräftelser, cykling, frivillig dagsform och motivering.');

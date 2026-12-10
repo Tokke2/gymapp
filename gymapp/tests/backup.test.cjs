@@ -31,7 +31,7 @@ const context = {window, google:window.google, document:doc, localStorage:store,
 };
 vm.runInNewContext(fs.readFileSync('gymapp/backup.js','utf8'), context);
 async function main() {
-  const baseline = JSON.stringify({mySched:[{name:'Mitt pass',days:[{n:'Måndag',t:'home',ex:[{n:'Squat'}]}]}],wLog:[{ex:'Squat',d:'2026-10-31',w:10}],balDays:[],weights:{},grips:{},setsOk:{}});
+  const baseline = JSON.stringify({mySched:[{name:'Mitt pass',days:[{n:'Måndag',t:'home',ex:[{n:'Squat'}]}]}],wLog:[{ex:'Squat',d:'2026-10-31',w:10}],balDays:[],confirmedSessions:['2026-10-31'],cycling:[{date:'2026-10-31',minutes:12}],weights:{},grips:{},setsOk:{}});
   store.setItem('ga_data',baseline); store.setItem('gymapp_balance',JSON.stringify({exerciseDone:{},weekDone:{}})); store.setItem('gym_100reps',JSON.stringify({d:'2026-10-31',n:20}));
   store.setItem('ga-notif','false');
   assert.equal(nodes['backup-connect'].disabled,true);
@@ -41,7 +41,7 @@ async function main() {
   nodes['backup-save-client'].click(); await Promise.resolve(); await Promise.resolve();
   assert.equal(nodes['backup-connect'].disabled,false); assert.equal(store.getItem('gymapp-drive-client-id'),'123456-abc.apps.googleusercontent.com');
   nodes['backup-connect'].click(); assert.equal(nodes['backup-upload'].disabled,false);
-  await nodes['backup-upload'].click(); assert.match(lastUpload,/gymapp-backup-v1/); assert.match(lastUpload,/Mitt pass/); assert.doesNotMatch(lastUpload,/not-a-real-token/); assert.doesNotMatch(lastUpload,/ga-notif/);
+  await nodes['backup-upload'].click(); assert.match(lastUpload,/gymapp-backup-v1/); assert.match(lastUpload,/Mitt pass/); assert.match(lastUpload,/confirmedSessions/); assert.match(lastUpload,/cycling/); assert.doesNotMatch(lastUpload,/not-a-real-token/); assert.doesNotMatch(lastUpload,/ga-notif/);
   await nodes['backup-export'].click(); const copy=await savedBlob.text(); assert.equal(JSON.parse(copy).storage.ga_data,baseline);
   driveCopies=[{id:'file-id',name:'gymapp.json',createdTime:'2026-10-31T15:00:00Z',text:copy}];
   await nodes['backup-list'].click(); assert.match(nodes['backup-status'].textContent,/Hittade 1/);

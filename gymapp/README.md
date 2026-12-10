@@ -517,6 +517,7 @@ Räknare för regeln *"10 optimeringsförslag var 5:e uppdatering"*.
 | 19 | 2026-11-08 | **Skärpa och anpassning** – tydligare ytor och text, hela övningsbilder och säkrare smala kolumner; balanstimern uppdateras vid sekundbyte och vilar i dold flik. Service worker v14. Timer testad simulerat, faktisk mobilvisning och energiförbrukning ej uppmätta. |
 | 20 | 2026-11-08 | **Logotyp och ikoner** – förenklad redigerbar SVG baserad på valt färgstarkt förslag, transparent PNG för tryck, nya 192/512-ikoner och logotyp i appens navigation. Service worker v15. O21–O30 dokumenterade. |
 | 21 | 2026-11-08 | **Rapport och coach** – senaste avslutade lördag–fredag räknas lokalt när appen öppnas; rapport för senaste sju dagarna och textfil på begäran. Träningsråd och begränsade appstatusar, inga nätverksanrop eller schemaändringar. Tester simulerade, ej testat i riktig webbläsare. Service worker v16. |
+| 22 | 2026-11-08 | **Rapport och aktivitet** – coachråd med underlag, frivillig dagsform, bekräftelse av passdag och lokal cykellogg. Tidsomställning testad i simulerad Stockholmszon; nya data ingår i backup. Service worker v17. Ej testat i riktig webbläsare. |
 
 ---
 
@@ -1195,16 +1196,16 @@ Tio nya idéer enligt chattregeln. Ingen är vald eller byggd.
 
 | # | Idé |
 |---|---|
-| F360 | **Förklara varje coachråd** – Visa vilka uppgifter i rapporten som låg bakom rådet, utan att gissa sådant som inte loggats. |
+| F360 | ✅ **Förklara varje coachråd** – Visa vilka uppgifter i rapporten som låg bakom rådet, utan att gissa sådant som inte loggats. |
 | F361 | **Veckorapport med vald veckogräns** – Låt användaren välja veckans slutdag och se datumintervallet innan rapporten räknas om. |
 | F362 | **Välj egna datapunkter i rapport** – Låt användaren välja bort balans eller viktlogg från en ny rapport utan att radera historik. |
-| F363 | **Fråga efter upplevd energi i rapporten** – Låt användaren frivilligt ange dagsform precis innan coachråden visas, utan medicinsk bedömning. |
+| F363 | ✅ **Fråga efter upplevd energi i rapporten** – Låt användaren frivilligt ange dagsform precis innan coachråden visas, utan medicinsk bedömning. |
 | F364 | **Tydlig markering av träningsfria dagar** – Låt användaren manuellt markera en planerad vilodag i rapporten så den inte förväxlas med saknad registrering. |
-| F365 | **Rapport efter tidsbyte** – Testa lokala veckogränser vid sommartid och vintertid så dagar inte tappas vid tidsomställning. |
-| F366 | **Särskilj viktändring och träningspass** – Visa tydligt att viktloggposter inte bevisar att ett pass är genomfört, och erbjud separat manuell passbekräftelse. |
+| F365 | ✅ **Rapport efter tidsbyte** – Testa lokala veckogränser vid sommartid och vintertid så dagar inte tappas vid tidsomställning. |
+| F366 | ✅ **Särskilj viktändring och träningspass** – Visa tydligt att viktloggposter inte bevisar att ett pass är genomfört, och erbjud separat manuell passbekräftelse. |
 | F367 | **Rapportens begränsningar per kontroll** – Visa vid varje appkontroll exakt vad som undersökts och vad som fortfarande är okänt. |
 | F368 | **Förhandsgranska rapportens textfil** – Visa textfilens innehåll och känsliga uppgifter innan användaren väljer att ladda ner den. |
-| F369 | **Cykling som lokal aktivitet** – Låt användaren markera tid på motionscykel separat från vikter och balans, utan att ändra befintliga scheman. |
+| F369 | ✅ **Cykling som lokal aktivitet** – Låt användaren markera tid på motionscykel separat från vikter och balans, utan att ändra befintliga scheman. |
 
 
 ## ✅ Checklista

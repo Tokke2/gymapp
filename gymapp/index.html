@@ -1691,6 +1691,7 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
 .report-card p,.report-card li{color:var(--t2);font-size:.88rem;line-height:1.55}
 .report-card ul{padding-left:1.4em}
 .report-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.report-card select,.report-card input{background:#171329;color:#fff;border:1px solid var(--b1);border-radius:8px;padding:10px;min-height:44px;max-width:100%}
 .report-actions button{min-height:44px;padding:10px 14px;border:1px solid var(--b1);border-radius:10px;background:#302451;color:#fff;font-weight:700}
 </style>
 </head>
@@ -1932,6 +1933,12 @@ body{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:aut
     <section class="prog-card report-card" aria-labelledby="report-title">
       <h2 id="report-title">📋 Rapport &amp; coach</h2>
       <p>Senaste avslutade vecka skapas på enheten när appen öppnas efter fredag natt. Inget skickas iväg.</p>
+      <label for="report-energy">Dagsform just nu (frivilligt, sparas inte)</label>
+      <select id="report-energy"><option value="">Inte angiven</option><option value="low">Låg energi</option><option value="medium">Medelenergi</option><option value="high">Hög energi</option></select>
+      <div class="report-actions"><button type="button" id="report-session">Bekräfta dagens pass</button></div>
+      <label for="report-cycle">Motionscykel idag, minuter</label>
+      <div class="report-actions"><input id="report-cycle" type="number" min="1" max="1440" step="1" inputmode="numeric"/><button type="button" id="report-cycle-save">Spara cykling</button></div>
+      <p id="report-log-status" role="status">Passbekräftelse och cykling sparas på denna enhet och ingår i säkerhetskopian.</p>
       <div class="report-actions"><button type="button" id="report-week">Senaste veckorapport</button><button type="button" id="report-now">Rapport nu</button><button type="button" id="report-download">Ladda ner rapport</button></div>
       <div id="report-content" aria-live="polite"></div>
     </section>
@@ -2582,23 +2589,50 @@ function makeReport(kind) {
   currentReport = GymReport.create(UD, new Date(), kind, {
     storageOK: true,
     swControlled: !!navigator.serviceWorker?.controller,
-  });
+  }, $('#report-energy').value);
   const r = currentReport;
   const list = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   $('#report-content').innerHTML = `<h3>${kind === 'manual' ? 'Rapport nu' : 'Senaste avslutade veckan'}: ${esc(r.from)} – ${esc(r.to)}</h3>
-    <p>Viktlogg: ${r.weightEntries} poster på ${r.loggedDays} dagar. Balans: ${r.balanceMarks} markeringar på ${r.balanceDays} dagar. Egna scheman: ${r.schedules}.</p>
+    <p>Viktlogg: ${r.weightEntries} poster på ${r.loggedDays} dagar. Balans: ${r.balanceMarks} markeringar på ${r.balanceDays} dagar. Egna scheman: ${r.schedules}. Bekräftade passdagar: ${r.confirmedSessions}. Cykling: ${r.cycleMinutes} minuter (${r.cycleEntries} registreringar).</p>
     <h3>Träningscoach</h3>${list(r.coach)}<p>Allmänna förslag, inte medicinsk rådgivning. Avbryt vid smärta eller yrsel och sök vårdråd vid behov.</p>
     <h3>App och sida</h3>${list(r.site)}<h3>Förbättringsförslag</h3>${list(r.siteAdvice)}`;
 }
 function reportInit() {
   makeReport('weekly');
+  $('#report-energy').addEventListener('change', () => makeReport(currentReport?.kind || 'weekly'));
+  const record = (kind) => {
+    const status = $('#report-log-status');
+    if (window.GymMigration?.canWrite() !== true) { status.textContent = 'Ändringar är pausade för att skydda dina data.'; return; }
+    if (_dirty) { saveNow(); if (_dirty) { status.textContent = 'Kunde inte spara tidigare ändringar.'; return; } }
+    const date = new Date().toLocaleDateString('sv-SE');
+    const next = {...UD};
+    if (kind === 'session') {
+      if (UD.confirmedSessions !== undefined && !Array.isArray(UD.confirmedSessions)) { status.textContent = 'Passloggen har ett okänt format; inget ändrades.'; return; }
+      const sessions = UD.confirmedSessions || [];
+      if (sessions.includes(date)) { status.textContent = 'Dagens pass är redan bekräftat.'; return; }
+      next.confirmedSessions = [...sessions, date];
+    } else {
+      if (UD.cycling !== undefined && !Array.isArray(UD.cycling)) { status.textContent = 'Cykelloggen har ett okänt format; inget ändrades.'; return; }
+      const raw = $('#report-cycle').value;
+      const minutes = Number(raw);
+      if (!/^\d+$/.test(raw) || !Number.isInteger(minutes) || minutes < 1 || minutes > 1440) { status.textContent = 'Ange ett helt antal minuter mellan 1 och 1440.'; return; }
+      next.cycling = [...(UD.cycling || []), {date, minutes}];
+    }
+    if (!LS.flush(next)) { status.textContent = 'Kunde inte spara lokalt. Inget nytt har registrerats.'; return; }
+    UD = next;
+    if (kind === 'cycle') $('#report-cycle').value = '';
+    status.textContent = kind === 'session' ? 'Dagens pass är bekräftat.' : 'Cyklingen är sparad.';
+    makeReport(currentReport?.kind || 'weekly');
+  };
+  $('#report-session').addEventListener('click', () => record('session'));
+  $('#report-cycle-save').addEventListener('click', () => record('cycle'));
   $('#report-week').addEventListener('click', () => makeReport('weekly'));
   $('#report-now').addEventListener('click', () => makeReport('manual'));
   $('#report-download').addEventListener('click', () => {
     if (!currentReport) return;
     const r = currentReport;
     const text = [`GymApp rapport ${r.from} – ${r.to}`, `Skapad ${new Date(r.generatedAt).toLocaleString('sv-SE')}`,
-      `Viktlogg: ${r.weightEntries} poster på ${r.loggedDays} dagar. Balans: ${r.balanceMarks} markeringar på ${r.balanceDays} dagar. Egna scheman: ${r.schedules}.`,
+      `Viktlogg: ${r.weightEntries} poster på ${r.loggedDays} dagar. Balans: ${r.balanceMarks} markeringar på ${r.balanceDays} dagar. Egna scheman: ${r.schedules}. Bekräftade passdagar: ${r.confirmedSessions}. Cykling: ${r.cycleMinutes} minuter (${r.cycleEntries} registreringar).`,
       '', 'TRÄNINGSCOACH', ...r.coach, 'Allmänna förslag, inte medicinsk rådgivning.', '', 'APP OCH SIDA', ...r.site, '', 'FÖRBÄTTRINGSFÖRSLAG', ...r.siteAdvice].join('\n');
     const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
     const a = document.createElement('a'); a.href = url; a.download = `gymapp-rapport-${r.to}.txt`; a.click();

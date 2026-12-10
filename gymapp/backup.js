@@ -45,6 +45,8 @@
     if ((main.mySched || []).some(s => !jsonObject(s) || !Array.isArray(s.days) || s.days.some(d =>
       !jsonObject(d) || typeof d.n !== 'string' || !['home','gym','rest'].includes(d.t) || !Array.isArray(d.ex) ||
       d.ex.some(ex => !jsonObject(ex) || typeof ex.n !== 'string' || ['r','s','muscles','breath','img'].some(k => ex[k] !== undefined && typeof ex[k] !== 'string') || (ex.steps !== undefined && (!Array.isArray(ex.steps) || ex.steps.some(step => typeof step !== 'string'))))))) throw new Error('Ett schema i kopian är ogiltigt.');
+    if (main.confirmedSessions !== undefined && (!Array.isArray(main.confirmedSessions) || main.confirmedSessions.some(x => typeof x !== 'string'))) throw new Error('Ogiltiga passbekräftelser.');
+    if (main.cycling !== undefined && (!Array.isArray(main.cycling) || main.cycling.some(x => !jsonObject(x) || typeof x.date !== 'string' || !Number.isInteger(x.minutes) || x.minutes < 1 || x.minutes > 1440))) throw new Error('Ogiltig cykellogg.');
     if ((main.wLog || []).some(w => !jsonObject(w) || typeof w.ex !== 'string' || typeof w.d !== 'string' || (typeof w.w !== 'number' && typeof w.w !== 'string'))) throw new Error('Viktloggen i kopian är ogiltig.');
     if ((main.balDays || []).some(d => typeof d !== 'string')) throw new Error('Balansavbockningarna i kopian är ogiltiga.');
     if (data.storage.gymapp_balance !== null) {
